@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - My Static Website</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="blog/index.html">Blog</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h1>Contact Us</h1>
+        <p>Get in touch with us about our S3 static website!</p>
+
+        <div class="contact-container">
+            <section class="contact-info">
+                <h2>Contact Information</h2>
+                <div class="contact-item">
+                    <h3>Email</h3>
+                    <p>hello@mystaticwebsite.com</p>
+                </div>
+                <div class="contact-item">
+                    <h3>GitHub</h3>
+                    <p><a href="https://github.com/youssef3332-a11y">github.com/youssef3332-a11y</a></p>
+                </div>
+                <div class="contact-item">
+                    <h3>Learning Focus</h3>
+                    <p>AWS, Terraform, Infrastructure as Code</p>
+                </div>
+            </section>
+
+            <section class="contact-form">
+                <h2>Send a Message</h2>
+                <p><em>Note: This is a static site, so this form won't actually submit.
+                        In a real scenario, you'd need a backend service like AWS Lambda!</em></p>
+
+                <form>
+                    <div class="form-group">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message:</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+            </section>
+        </div>
+
+        <a href="index.html" class="btn btn-secondary">Back to Home</a>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 My Static Website. All rights reserved.</p>
+    </footer>
+</body>
+
+</html>
