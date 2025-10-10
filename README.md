@@ -1,107 +1,76 @@
 # AWS S3 Static Website Hosting with Terraform
 
-This project demonstrates how to host a static website on AWS S3 using Infrastructure as Code (Terraform).
+![Architecture Diagram](assets/architecture.png)
+
+A complete static website hosting solution using AWS S3, Terraform automation, and custom domain setup.
+
+**Live Website**: [https://aitoug.xyz](https://aitoug.xyz)(not any more)
 
 ## 🏗️ Architecture
 
-- **S3 Bucket**: Configured for static website hosting
-- **Bucket Policy**: Public read access for website files
-- **Static Files**: HTML, CSS, and assets managed by Terraform
+### Terraform-Managed Resources:
+- **S3 Bucket**: Static website hosting with automated file uploads
+- **Bucket Policy**: Public read access for web content
+- **Public Access Block**: Configured for website hosting
 
-## 📋 Prerequisites
+### Manual Configuration (AWS Console):
+- **Custom Domain**: `aitoug.xyz` registration and DNS
+- **Route 53**: Domain routing and DNS management
+- **CloudFront CDN**: Global content delivery and caching
+- **SSL Certificate**: HTTPS encryption via AWS Certificate Manager
 
-- AWS CLI configured with appropriate credentials
-- Terraform >= 1.3.0 installed
-- AWS account with S3 permissions
+## 🚀 Quick Start
 
-## 🚀 Deployment
+```bash
+# Clone and setup
+git clone https://github.com/youssef3332-a11y/AWS-S3-Static-Website-Hosting-using-Terraform.git
+cd AWS-S3-Static-Website-Hosting-using-Terraform/s3-static-website
 
-1. **Clone the repository:**
-   ```bash
-   git clone <your-repo-url>
-   cd AWS-S3-Static-Website-Hosting-using-Terraform
-   ```
+# Deploy
+terraform init
+terraform plan
+terraform apply
 
-2. **Navigate to Terraform directory:**
-   ```bash
-   cd s3-static-website
-   ```
+# Get website URL
+terraform output website_url
+```
 
-3. **Initialize Terraform:**
-   ```bash
-   terraform init
-   ```
-
-4. **Review the plan:**
-   ```bash
-   terraform plan
-   ```
-
-5. **Deploy the infrastructure:**
-   ```bash
-   terraform apply
-   ```
-
-6. **Get the website URL:**
-   ```bash
-   terraform output website_url
-   ```
-
-## 🗂️ Project Structure
+## � Project Structure
 
 ```
-├── README.md
-├── .gitignore
 ├── s3-static-website/
-│   ├── main.tf           # Main Terraform configuration
-│   └── terraform.tfstate # State file (local - not committed)
-└── static-files/
-    ├── index.html        # Homepage
-    ├── about.html        # About page
-    ├── contact.html      # Contact page
-    ├── styles.css        # Stylesheet
-    ├── error.html        # 404 error page
-    └── blog/
-        ├── index.html    # Blog homepage
-        └── *.html        # Blog posts
+│   └── main.tf              # Terraform configuration
+├── static-files/
+│   ├── index.html           # Homepage
+│   ├── about.html, contact.html, error.html
+│   ├── styles.css           # Stylesheet
+│   └── blog/                # Blog section
+└── assets/
+    └── architecture.png     # Architecture diagram
 ```
 
-## 🔧 Configuration
+## 🛠️ Key Features
 
-### Bucket Name
-Update the bucket name in `s3-static-website/main.tf`:
-```terraform
-resource "aws_s3_bucket" "website_bucket" {
-  bucket = "your-unique-bucket-name-here"
-}
-```
-
-### AWS Profile
-Update the AWS profile in `s3-static-website/main.tf`:
-```terraform
-provider "aws" {
-  region  = "us-east-1"
-  profile = "your-aws-profile"
-}
-```
+- **Infrastructure as Code**: Terraform for reproducible deployments
+- **Automated File Management**: Files uploaded and versioned automatically
+- **Custom Domain + HTTPS**: Professional URL with SSL encryption
+- **Global CDN**: CloudFront for worldwide performance
+- **Cost Optimized**: Uses AWS Free Tier efficiently (~$0.50/month)
 
 ## 🧹 Cleanup
 
-To destroy all resources:
 ```bash
-cd s3-static-website
-terraform destroy
+terraform destroy  # Removes S3 resources
+# Manual cleanup: Route 53, CloudFront, SSL certificate
 ```
 
-## 📚 Learning Resources
+## 📚 Learning Outcomes
 
-- [Terraform S3 Website Configuration](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/s3_bucket_website_configuration)
-- [AWS S3 Static Website Hosting](https://docs.aws.amazon.com/AmazonS3/latest/userguide/WebsiteHosting.html)
+- Terraform fundamentals and AWS integration
+- S3 static website hosting and routing
+- Domain management with Route 53 and CloudFront
+- Security best practices and cost optimization
 
-## 🤝 Contributing
+---
 
-This is a learning project. Feel free to fork and experiment!
-
-## ⚠️ Cost Notice
-
-This project uses AWS resources that may incur charges. S3 website hosting is typically very low cost, but please monitor your AWS billing.
+**Built with AWS, Terraform, and modern web technologies**
